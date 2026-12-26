@@ -6,7 +6,7 @@
 
 | الملف | الغرض |
 |---|---|
-| `index.html` | الساعة/Manual PWA (عربي/إنجليزي) — مبني من كود Blogger الأصلي بعد إصلاح الأخطاء |
+| `index.html` | الساعة الأصلية كاملة (4 تصاميم، ساعة توقيت، مؤقت، 12/24H، وضع السينما، إبقاء الشاشة، PWA) بالعربية والإنجليزية |
 | `privacy.html` | **سياسة خصوصية تطبيق أندرويد** (مطلوبة في Google Play Console) — عربي + إنجليزي، بلا أي تتبّع |
 | `site-privacy.html` | سياسة خصوصية الموقع (تحليلات الويب) — منفصلة عن سياسة التطبيق |
 | `terms.html` | شروط الاستخدام — عربي + إنجليزي |
@@ -23,19 +23,27 @@
 - **سياسة الخصوصية:** `https://www.clock.com.ly/privacy`
 - **بريد الدعم:** `bindoo434@gmail.com`
 
+## الثنائية اللغوية (عربي / إنجليزي)
+
+- **الصفحة الرئيسية (`/`):** زر `عربي / English` في الأعلى يبدّل كل النصوص واتجاه الصفحة (`rtl/ltr`) والتاريخ، ويحفظ الاختيار في `localStorage` (`clock_lang`). يمكن أيضاً فتح `?lang=ar` أو `?lang=en` أو `/ar`.
+- **كل الصفحات الفرعية:** نصّان كاملان عربي وإنجليزي داخل نفس الصفحة مع زر تبديل، ويحفظان نفس التفضيل.
+- اللغة الافتراضية للصفحة الرئيسية `en` كما في الأصل، وتُحفظ لغة المستخدم بعد أول اختيار.
+
 ## النشر على Cloudflare Pages
 
-1. اربط هذا المستودع بـ **Cloudflare Pages** ← **Create a project** ← **Connect to Git** ← اختر `Gamingmonster2/clock.com.ly`.
-2. **Build command:** `(فارغ)` — الموقع ثابت (Static).
-3. **Build output directory:** `/` (جذر المستودع).
-4. انشر ← ستحصل على رابط معاينة `https://clock-com-ly.pages.dev` لاختبار كل الصفحات.
-5. عندما تكون جاهزاً: **Custom domains** ← أضف `clock.com.ly` و `www.clock.com.ly` بعد إزالة ربط Blogger من إعدادات DNS في Cloudflare.
-6. تأكد أن `https://www.clock.com.ly/privacy` يفتح قبل إكمال إعداد التطبيق في Play Console.
+النشر التجريبي: `https://clock-com-ly.pages.dev` (موقع ثابت، بدون build).
+
+**عند الموافقة على الربط بالنطاق الأصلي:**
+1. في Cloudflare Pages ← المشروع `clock-com-ly` ← **Custom domains** ← أضف `clock.com.ly` و `www.clock.com.ly`.
+2. احذف ربط Blogger / سجلات DNS القديمة لـ `clock.com.ly` و `www.clock.com.ly` حتى لا يتعارض التوجيه.
+3. تأكد أن `https://www.clock.com.ly/privacy` و`https://www.clock.com.ly/` يفتحان قبل إكمال إعداد التطبيق في Play Console.
 
 > ملاحظة: لا يُنصح بتغيير رابط سياسة الخصوصية في Play Console أثناء مراجعة جوجل.
 
 ## الإصلاحات على الكود الأصلي
-- إزالة كود Blogger للـ PWA والـ cookie notice واستبداله بملفات حقيقية.
+- إعادة توليد الملف بترميز UTF-8 صحيح، وإصلاح القاموس العربي المزدوج الترميز (mojibake) داخل JavaScript ورمز `©`.
+- إزالة كود Blogger للـ PWA وملفات تعريف الارتباط و AdSense، واستبدالها بملفات حقيقية (`assets/manifest.webmanifest`, `sw.js`, إشعار ملفات تعريف ارتباط مستقل).
 - إصلاح حرف غير صالح كان يكسر JavaScript في `toggleWakeLock()`.
-- استبدال الـ manifest المضمّن غير الصالح بـ `/assets/manifest.webmanifest`.
+- تفعيل تسجيل Service Worker الفعلي للعمل دون اتصال.
 - تحويل روابط الفوتر من `#` إلى صفحات حقيقية (`/privacy`, `/terms`, `/contact`, `/site-privacy`).
+- إنشاء صفحات متجر Google Play المطلوبة مع نسخ عربية وإنجليزية كاملة، وروابط نظيفة عبر `_redirects`.

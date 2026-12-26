@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   
   
   
@@ -36,7 +38,7 @@
     <!-- 2. Social Meta (OG & Twitter) -->
     <meta property="og:title" content="clock.com.ly | Precision Luxury Timekeeping">
     <meta property="og:description" content="Experience time in luxury. Features Digital, Analog, Flip, and Dot skins with professional Stopwatch and Timer tools.">
-    <meta property="og:image" content="https://clock.com.ly/assets/og-image.jpg">
+    <meta property="og:image" content="https://clock.com.ly/assets/icon.png">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="en_US">
     <meta name="twitter:card" content="summary_large_image">
@@ -508,18 +510,6 @@
             .digital-time { font-size: 15vw; }
         }
     </style>
-<meta name='google-adsense-platform-account' content='ca-host-pub-1556223355139109'/>
-<meta name='google-adsense-platform-domain' content='blogspot.com'/>
-
-<script type="text/javascript" language="javascript">
-  // Supply ads personalization default for EEA readers
-  // See https://www.blogger.com/go/adspersonalization
-  adsbygoogle = window.adsbygoogle || [];
-  if (typeof adsbygoogle.requestNonPersonalizedAds === 'undefined') {
-    adsbygoogle.requestNonPersonalizedAds = 1;
-  }
-</script>
-
 </head>
 <body>
 
@@ -529,7 +519,7 @@
             clock.com.ly
         </div>
         <div class="controls">
-            <button class="icon-btn lang-switch" onclick="toggleLang()" title="Switch Language" id="btn-lang">ط¹ط±ط¨ظٹ</button>
+            <button class="icon-btn lang-switch" onclick="toggleLang()" title="Switch Language" id="btn-lang">عربي</button>
             <button class="icon-btn" id="btn-cinema" title="Cinema Mode" onclick="toggleCinema()">
                 <svg viewBox="0 0 24 24"><path d="M18 4l2 4h-3l-2-4h-2l2 4h-3l-2-4H8l2 4H7L5 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4h-4z"/></svg>
             </button>
@@ -635,7 +625,7 @@
             <a href="/terms" data-i18n="terms">Terms of Use</a>
             <a href="/contact" data-i18n="contact">Contact</a>
         </div>
-        <div id="copyright">آ© 2024 clock.com.ly. All rights reserved.</div>
+        <div id="copyright">© 2024 clock.com.ly. All rights reserved.</div>
     </footer>
 
     <!-- Skins Menu -->
@@ -645,35 +635,35 @@
             <div class="skin-label" data-i18n="digital">Digital</div>
         </div>
         <div class="skin-option" onclick="selectSkin('analog', this)">
-            <div class="skin-thumb">ًں•’</div>
+            <div class="skin-thumb">🕒</div>
             <div class="skin-label" data-i18n="analog">Analog</div>
         </div>
         <div class="skin-option" onclick="selectSkin('flip', this)">
-            <div class="skin-thumb">ًں“…</div>
+            <div class="skin-thumb">📅</div>
             <div class="skin-label" data-i18n="flip">Flip</div>
         </div>
         <div class="skin-option" onclick="selectSkin('dot', this)">
-            <div class="skin-thumb">â—ڈ</div>
+            <div class="skin-thumb">●</div>
             <div class="skin-label" data-i18n="dot">Dot</div>
         </div>
     </div>
 
     <script>
         // --- I18n System ---
-        const i18n = {
+                const i18n = {
             en: {
-                clock: "Clock", stopwatch: "Stopwatch", timer: "Timer", 
+                clock: "Clock", stopwatch: "Stopwatch", timer: "Timer",
                 startStop: "Start/Stop", lap: "Lap", reset: "Reset", start: "Start",
                 privacy: "Privacy Policy", terms: "Terms of Use", contact: "Contact", sitePrivacy: "Site privacy",
                 digital: "Digital", analog: "Analog", flip: "Flip", dot: "Dot",
-                copyright: "آ© 2024 clock.com.ly. All rights reserved."
+                copyright: "© 2024 clock.com.ly. All rights reserved."
             },
             ar: {
-                clock: "ط§ظ„ط³ط§ط¹ط©", stopwatch: "ط³ط§ط¹ط© طھظˆظ‚ظٹطھ", timer: "ظ…ط¤ظ‚طھ",
-                startStop: "ط¨ط¯ط،/ط¥ظٹظ‚ط§ظپ", lap: "ط¯ظˆط±ط©", reset: "ط¥ط¹ط§ط¯ط©", start: "ط¨ط¯ط،",
+                clock: "الساعة", stopwatch: "ساعة توقيت", timer: "مؤقت",
+                startStop: "بدء/إيقاف", lap: "دورة", reset: "إعادة", start: "بدء",
                 privacy: "سياسة الخصوصية", terms: "شروط الاستخدام", contact: "اتصل بنا", sitePrivacy: "خصوصية الموقع",
-                digital: "ط±ظ‚ظ…ظٹ", analog: "طھظ†ط§ط¸ط±ظٹ", flip: "ظ‚ظ„ط§ط¨", dot: "ظ†ظ‚ط·ظٹ",
-                copyright: "آ© 2024 clock.com.ly. ط¬ظ…ظٹط¹ ط§ظ„ط­ظ‚ظˆظ‚ ظ…ط­ظپظˆط¸ط©."
+                digital: "رقمي", analog: "تناظري", flip: "قلاب", dot: "نقطي",
+                copyright: "© 2024 clock.com.ly. جميع الحقوق محفوظة."
             }
         };
 
@@ -704,12 +694,9 @@
 
         // --- 3. PWA Service Worker Registration ---
         async function registerSW() {
-            if ('serviceWorker' in navigator) {
-                // In a real file, this would point to sw.js. 
-                // For this demo, we assume the environment handles it or we use a data blob if possible, 
-                // but standard practice is just the registration logic here.
+            if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
                 try {
-                    // navigator.serviceWorker.register('/sw.js'); 
+                    await navigator.serviceWorker.register('/sw.js');
                     console.log("PWA Service Worker ready");
                 } catch (e) { console.log("SW Init Failed", e); }
             }
@@ -720,6 +707,7 @@
             state.lang = state.lang === 'en' ? 'ar' : 'en';
             localStorage.setItem('clock_lang', state.lang);
             applyLanguage(state.lang);
+            updateCookieNotice();
         }
 
         function applyLanguage(lang) {
@@ -732,7 +720,7 @@
                 el.innerText = i18n[lang][el.dataset.i18n];
             });
 
-            document.getElementById('btn-lang').innerText = isRTL ? 'English' : 'ط¹ط±ط¨ظٹ';
+            document.getElementById('btn-lang').innerText = isRTL ? 'English' : 'عربي';
             document.getElementById('copyright').innerText = i18n[lang].copyright.replace('2024', new Date().getFullYear());
             
             // Refresh date format
@@ -754,7 +742,7 @@
                 document.getElementById('location-text').innerText = tz;
             } catch (e) {
                 console.log('Using local time');
-                document.getElementById('location-text').innerText = state.lang === 'ar' ? "ط§ظ„طھظˆظ‚ظٹطھ ط§ظ„ظ…ط­ظ„ظٹ" : "Local System Time";
+                document.getElementById('location-text').innerText = state.lang === 'ar' ? "التوقيت المحلي" : "Local System Time";
             }
         }
 
@@ -987,10 +975,13 @@
 </div>
 <script>
   if (localStorage.getItem('cookie_ok') === '1') document.getElementById('cookie-note').style.display = 'none';
+  function updateCookieNotice() {
   const ar = localStorage.getItem('clock_lang') === 'ar';
   document.getElementById('cookie-msg').textContent = ar ? 'يستخدم هذا الموقع ملفات تعريف ارتباط لتحليل الزيارات (لا علاقة لها بالتطبيق الذي يعمل دون إنترنت).' : 'This website uses cookies for analytics (unrelated to the Android app, which works offline).';
   document.getElementById('cookie-link').textContent = ar ? 'سياسة الموقع' : 'Site privacy';
   document.getElementById('cookie-ok').textContent = ar ? 'حسنًا' : 'OK';
+  }
+  updateCookieNotice();
 </script>
 
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"e489585fb06444838cfc44f57c77d458","r":1,"spa":2}' crossorigin="anonymous"></script>
