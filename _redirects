@@ -1,3 +1,1 @@
 # Clean URLs are handled natively by Cloudflare (e.g. /privacy.html -> /privacy).
-# Only keep the Arabic shortcut.
-/ar    /?lang=ar    302

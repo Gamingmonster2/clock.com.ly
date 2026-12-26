@@ -12,7 +12,7 @@
 | `terms.html` | شروط الاستخدام — عربي + إنجليزي |
 | `contact.html` | بريد الدعم والتواصل |
 | `about.html` | **صفحة تطبيق أندرويد «ساعة ذكية»** (عربي/إنجليزي): المميزات، الأيقونة، صور التطبيق، رابط Google Play (عنصر نائب يُستبدل بعد النشر)، الخصوصية والدعم |
-| `_redirects` | روابط نظيفة: `/privacy` ← `/privacy.html` إلخ، و `/ar` ← `/?lang=ar` |
+| `_redirects` | يترك الروابط النظيفة لجوجل (مثل `/privacy` ← `/privacy.html`) دون تدخل |
 | `assets/icon.png` | أيقونة الموقع 512×512 (مستخرجة من الكود الأصلي) |
 | `assets/app/` | أيقونة تطبيق أندرويد + صورة العرض + ٥ لقطات شاشة (منسوخة من `SmartClock\store\graphics\`) |
 | `assets/manifest.webmanifest` | PWA manifest |
@@ -28,23 +28,27 @@
 
 ## الثنائية اللغوية (عربي / إنجليزي)
 
-- **الصفحة الرئيسية (`/`):** زر `عربي / English` في الأعلى يبدّل كل النصوص واتجاه الصفحة (`rtl/ltr`) والتاريخ، ويحفظ الاختيار في `localStorage` (`clock_lang`). يمكن أيضاً فتح `?lang=ar` أو `?lang=en` أو `/ar`.
+- **الصفحة الرئيسية (`/`):** زر `عربي / English` في الأعلى يبدّل كل النصوص واتجاه الصفحة (`rtl/ltr`) والتاريخ، ويحفظ الاختيار في `localStorage` (`clock_lang`). يمكن أيضاً فتح `?lang=ar` أو `?lang=en`.
 - **كل الصفحات الفرعية:** نصّان كاملان عربي وإنجليزي داخل نفس الصفحة مع زر تبديل، ويحفظان نفس التفضيل.
 - اللغة الافتراضية للصفحة الرئيسية `en` كما في الأصل، وتُحفظ لغة المستخدم بعد أول اختيار.
 
-## النشر على Cloudflare Pages
+## النشر على Cloudflare Pages — النطاق الرسمي مربوط ✅
 
-رابط المعاينة التجريبي المباشر: **https://clock-com-ly.safealigoog.workers.dev**  
-(أُطلق عبر أحدث إصدار من Cloudflare Pages المدمج في Workers، موقع ثابت بلا build؛ التحديث لاحقاً بـ `npx wrangler deploy`).
+الموقع الرسمي الحيّ: **https://www.clock.com.ly/**  
+الصفحات الرسمية (كل تُنشر عبر أحدث إصدار من Cloudflare Pages المدمج في Workers، بلا build):
 
-الصفحات الجاهزة على المعاينة: `/`، `/privacy`، `/site-privacy`، `/terms`، `/contact`، `/about`، `/ar`، `/sw.js`، `/assets/manifest.webmanifest`، `/assets/icon.png`.
+| الصفحة | الرابط الرسمي |
+|---|---|
+| الساعة (عربي/إنجليزي) | `https://www.clock.com.ly/` |
+| سياسة خصوصية التطبيق (Google Play) | `https://www.clock.com.ly/privacy` |
+| شروط الاستخدام | `https://www.clock.com.ly/terms` |
+| اتصل بنا | `https://www.clock.com.ly/contact` |
+| سياسة الموقع | `https://www.clock.com.ly/site-privacy` |
+| صفحة تطبيق أندرويد | `https://www.clock.com.ly/about` |
 
-**عند الموافقة على الربط بالنطاق الأصلي:**
-1. في لوحة Cloudflare ← المشروع `clock-com-ly` ← **Custom domains** ← أضف `clock.com.ly` و `www.clock.com.ly` (أو `npx wrangler domains add clock.com.ly www.clock.com.ly`).
-2. احذف ربط Blogger / سجلات DNS القديمة لـ `clock.com.ly` و `www.clock.com.ly` حتى لا يتعارض التوجيه.
-3. تأكد أن `https://www.clock.com.ly/privacy` و`https://www.clock.com.ly/` يفتحان قبل إكمال إعداد التطبيق في Play Console.
+> **مهم:** استخدم هذه الروابط الرسمية فقط في Google Play Console وأي مكان آخر. لا تستخدم رابط المعاينة القديم `clock-com-ly.safealigoog.workers.dev`؛ كل الروابط داخل الموقع نسبية (`/privacy`, `/terms` …) فتبقى دائماً على `www.clock.com.ly`.
 
-> ملاحظة: لا يُنصح بتغيير رابط سياسة الخصوصية في Play Console أثناء مراجعة جوجل.
+لأي تحديث لاحق: `npx wrangler deploy` من جذر المستودع.
 
 ## تحديث رابط Google Play بعد النشر
 في `about.html` ابحث عن التعليق `بعد نشر التطبيق رسمياً` واستبدل صندوق «Google Play — قريباً» برابط:
