@@ -11,9 +11,10 @@
 | `site-privacy.html` | سياسة خصوصية الموقع (تحليلات الويب) — منفصلة عن سياسة التطبيق |
 | `terms.html` | شروط الاستخدام — عربي + إنجليزي |
 | `contact.html` | بريد الدعم والتواصل |
-| `about.html` | تعريف بالتطبيق ومستقبل التطبيقات |
+| `about.html` | **صفحة تطبيق أندرويد «ساعة ذكية»** (عربي/إنجليزي): المميزات، الأيقونة، صور التطبيق، رابط Google Play (عنصر نائب يُستبدل بعد النشر)، الخصوصية والدعم |
 | `_redirects` | روابط نظيفة: `/privacy` ← `/privacy.html` إلخ، و `/ar` ← `/?lang=ar` |
 | `assets/icon.png` | أيقونة الموقع 512×512 (مستخرجة من الكود الأصلي) |
+| `assets/app/` | أيقونة تطبيق أندرويد + صورة العرض + ٥ لقطات شاشة (منسوخة من `SmartClock\store\graphics\`) |
 | `assets/manifest.webmanifest` | PWA manifest |
 | `sw.js` | Service Worker للعمل دون اتصال |
 
@@ -44,6 +45,11 @@
 3. تأكد أن `https://www.clock.com.ly/privacy` و`https://www.clock.com.ly/` يفتحان قبل إكمال إعداد التطبيق في Play Console.
 
 > ملاحظة: لا يُنصح بتغيير رابط سياسة الخصوصية في Play Console أثناء مراجعة جوجل.
+
+## تحديث رابط Google Play بعد النشر
+في `about.html` ابحث عن التعليق `بعد نشر التطبيق رسمياً` واستبدل صندوق «Google Play — قريباً» برابط:
+`https://play.google.com/store/apps/details?id=ly.com.clock`
+ثم نفّذ `npx wrangler deploy`. لا حاجة لإعادة بناء الصفحة.
 
 ## الإصلاحات على الكود الأصلي
 - إعادة توليد الملف بترميز UTF-8 صحيح، وإصلاح القاموس العربي المزدوج الترميز (mojibake) داخل JavaScript ورمز `©`.
