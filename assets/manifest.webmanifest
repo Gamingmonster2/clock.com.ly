@@ -1,0 +1,14 @@
+{
+  "name": "clock.com.ly — Precision Luxury Timekeeping",
+  "short_name": "clock",
+  "description": "Precision world clock, stopwatch and timer. Bilingual Arabic/English PWA.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#050505",
+  "theme_color": "#050505",
+  "lang": "en",
+  "icons": [
+    { "src": "/assets/icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

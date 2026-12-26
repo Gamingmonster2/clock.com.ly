@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>عن ساعة ذكية | clock.com.ly</title>
+  <link rel="icon" type="image/png" href="/assets/icon.png">
+  <style>
+    :root { --gold:#d4af37; --bg:#0a0a0c; --card:#141418; --text:#ece8df; --muted:#a4a096; --line:#2b2b30; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font:16px/1.9 system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif; }
+    header { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:18px 24px; border-bottom:1px solid var(--line); flex-wrap:wrap; }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:700; color:var(--gold); text-decoration:none; }
+    .brand img { width:28px; height:28px; border-radius:6px; }
+    nav { display:flex; gap:14px; flex-wrap:wrap; }
+    nav a, .switch { color:var(--muted); text-decoration:none; font-size:14px; }
+    nav a:hover, .switch:hover { color:var(--gold); }
+    .switch { background:transparent; border:1px solid var(--line); border-radius:8px; padding:4px 12px; cursor:pointer; color:var(--gold); }
+    main { max-width:860px; margin:0 auto; padding:32px 20px 72px; }
+    h1 { color:var(--gold); font-size:1.9rem; }
+    h2 { color:var(--gold); font-size:1.15rem; margin:30px 0 8px; border-bottom:1px solid var(--line); padding-bottom:6px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px 22px; margin:16px 0; }
+    a { color:var(--gold); }
+    footer { border-top:1px solid var(--line); padding:20px; text-align:center; color:var(--muted); font-size:13px; }
+    [hidden] { display:none !important; }
+  </style>
+</head>
+<body>
+<header>
+  <a class="brand" href="/"><img src="/assets/icon.png" alt="clock.com.ly"> clock.com.ly</a>
+  <nav>
+    <a href="/privacy" data-i18n="navApp">سياسة التطبيق</a>
+    <a href="/site-privacy" data-i18n="navSite">سياسة الموقع</a>
+    <a href="/terms" data-i18n="navTerms">شروط الاستخدام</a>
+    <a href="/contact" data-i18n="navContact">اتصل بنا</a>
+    <button class="switch" id="langBtn" type="button">English</button>
+  </nav>
+</header>
+<main>
+<section id="ar" lang="ar" dir="rtl">
+  <h1>عن «ساعة ذكية»</h1>
+  <p>«ساعة ذكية» (Smart Clock) تطبيق أندرويد للمنبّه والمؤقّت وساعة التوقّف وساعة المنضدة، بواجهة عربية وإنجليزية، و٦ تصاميم للساعة، ودجت للشاشة الرئيسية.</p>
+  <div class="card">
+    <strong>بلا إعلانات · بلا حساب · بلا إذن إنترنت</strong><br>
+    جميع إعداداتك ومنبّهاتك محفوظة على جهازك فقط. <a href="/privacy">اقرأ سياسة الخصوصية</a>.
+  </div>
+  <h2>الموقع والتطبيقات</h2>
+  <p>يجمع هذا الموقع الأدوات السريعة على الويب، وسيكون المرجع الرسمي لتطبيقات الساعة القادمة.</p>
+  <p>رابط Google Play: <em>سيُضاف بعد نشر التطبيق</em></p>
+</section>
+<section id="en" lang="en" dir="ltr" hidden>
+  <h1>About Smart Clock</h1>
+  <p>Smart Clock is an Android alarm clock, countdown timer, stopwatch and bedside clock, available in Arabic and English, with 6 clock designs and home-screen widgets.</p>
+  <div class="card">
+    <strong>No ads · No account · No internet permission</strong><br>
+    All your alarms and settings stay on your device only. <a href="/privacy">Read the privacy policy</a>.
+  </div>
+  <h2>Website &amp; apps</h2>
+  <p>This website hosts quick web tools and will be the official home for future clock apps.</p>
+  <p>Google Play link: <em>to be added after the app is published</em></p>
+</section>
+</main>
+<footer>© <span id="yr"></span> clock.com.ly</footer>
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  var btn = document.getElementById('langBtn'), ar = document.getElementById('ar'), en = document.getElementById('en');
+  function setLang(l) {
+    var isAr = l === 'ar';
+    document.documentElement.lang = isAr ? 'ar' : 'en';
+    document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+    ar.hidden = !isAr; en.hidden = isAr;
+    btn.textContent = isAr ? 'English' : 'العربية';
+    document.querySelectorAll('[data-i18n]').forEach(function(el){
+      var k = el.getAttribute('data-i18n');
+      el.textContent = ({navApp: isAr?'سياسة التطبيق':'App privacy', navSite: isAr?'سياسة الموقع':'Site privacy', navTerms: isAr?'شروط الاستخدام':'Terms', navContact: isAr?'اتصل بنا':'Contact'})[k];
+    });
+    localStorage.setItem('clock_lang', l);
+  }
+  btn.addEventListener('click', function(){ setLang(document.documentElement.lang === 'ar' ? 'en' : 'ar'); });
+  setLang((new URLSearchParams(location.search).get('lang') || localStorage.getItem('clock_lang') || 'ar') === 'en' ? 'en' : 'ar');
+</script>
+</body>
+</html>

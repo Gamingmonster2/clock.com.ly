@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>اتصل بنا | clock.com.ly</title>
+  <link rel="icon" type="image/png" href="/assets/icon.png">
+  <style>
+    :root { --gold:#d4af37; --bg:#0a0a0c; --card:#141418; --text:#ece8df; --muted:#a4a096; --line:#2b2b30; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font:16px/1.9 system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif; }
+    header { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:18px 24px; border-bottom:1px solid var(--line); flex-wrap:wrap; }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:700; color:var(--gold); text-decoration:none; }
+    .brand img { width:28px; height:28px; border-radius:6px; }
+    nav { display:flex; gap:14px; flex-wrap:wrap; }
+    nav a, .switch { color:var(--muted); text-decoration:none; font-size:14px; }
+    nav a:hover, .switch:hover { color:var(--gold); }
+    .switch { background:transparent; border:1px solid var(--line); border-radius:8px; padding:4px 12px; cursor:pointer; color:var(--gold); }
+    main { max-width:860px; margin:0 auto; padding:32px 20px 72px; }
+    h1 { color:var(--gold); font-size:1.9rem; }
+    h2 { color:var(--gold); font-size:1.15rem; margin:30px 0 8px; border-bottom:1px solid var(--line); padding-bottom:6px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px 22px; margin:16px 0; }
+    a { color:var(--gold); }
+    footer { border-top:1px solid var(--line); padding:20px; text-align:center; color:var(--muted); font-size:13px; }
+    [hidden] { display:none !important; }
+  </style>
+</head>
+<body>
+<header>
+  <a class="brand" href="/"><img src="/assets/icon.png" alt="clock.com.ly"> clock.com.ly</a>
+  <nav>
+    <a href="/privacy" data-i18n="navApp">سياسة التطبيق</a>
+    <a href="/site-privacy" data-i18n="navSite">سياسة الموقع</a>
+    <a href="/terms" data-i18n="navTerms">شروط الاستخدام</a>
+    <a href="/contact" data-i18n="navContact">اتصل بنا</a>
+    <button class="switch" id="langBtn" type="button">English</button>
+  </nav>
+</header>
+<main>
+<section id="ar" lang="ar" dir="rtl">
+  <h1>اتصل بنا</h1>
+  <p>للاستفسارات، المقترحات، أو الإبلاغ عن مشكلة في تطبيق «ساعة ذكية» (Smart Clock) أو موقع clock.com.ly:</p>
+  <div class="card">
+    <strong>بريد الدعم:</strong> <a href="mailto:bindoo434@gmail.com">bindoo434@gmail.com</a><br>
+    <strong>الموقع:</strong> <a href="https://www.clock.com.ly">https://www.clock.com.ly</a><br>
+    <strong>معرّف التطبيق:</strong> <code>ly.com.clock</code>
+  </div>
+  <h2>اقتراح ميزة أو الإبلاغ عن خطأ</h2>
+  <p>أرسل لنا بريدًا يوضّح نوع الجهاز وإصدار أندرويد ووصف المشكلة، وسنكون سعداء بمساعدتك. نرحّب بأفكارك للتطوير القادم.</p>
+  <p><a href="/privacy">سياسة خصوصية التطبيق</a> · <a href="/site-privacy">سياسة خصوصية الموقع</a></p>
+</section>
+<section id="en" lang="en" dir="ltr" hidden>
+  <h1>Contact</h1>
+  <p>For questions, suggestions, or to report an issue with the Smart Clock app or the clock.com.ly website:</p>
+  <div class="card">
+    <strong>Support e-mail:</strong> <a href="mailto:bindoo434@gmail.com">bindoo434@gmail.com</a><br>
+    <strong>Website:</strong> <a href="https://www.clock.com.ly">https://www.clock.com.ly</a><br>
+    <strong>App package:</strong> <code>ly.com.clock</code>
+  </div>
+  <h2>Request a feature or report a bug</h2>
+  <p>Send us an e-mail with your device model, Android version and a description of the issue. We welcome ideas for future updates.</p>
+  <p><a href="/privacy">App privacy policy</a> · <a href="/site-privacy">Site privacy policy</a></p>
+</section>
+</main>
+<footer>© <span id="yr"></span> clock.com.ly</footer>
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  var btn = document.getElementById('langBtn'), ar = document.getElementById('ar'), en = document.getElementById('en');
+  function setLang(l) {
+    var isAr = l === 'ar';
+    document.documentElement.lang = isAr ? 'ar' : 'en';
+    document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+    ar.hidden = !isAr; en.hidden = isAr;
+    btn.textContent = isAr ? 'English' : 'العربية';
+    document.querySelectorAll('[data-i18n]').forEach(function(el){
+      var k = el.getAttribute('data-i18n');
+      el.textContent = ({navApp: isAr?'سياسة التطبيق':'App privacy', navSite: isAr?'سياسة الموقع':'Site privacy', navTerms: isAr?'شروط الاستخدام':'Terms', navContact: isAr?'اتصل بنا':'Contact'})[k];
+    });
+    localStorage.setItem('clock_lang', l);
+  }
+  btn.addEventListener('click', function(){ setLang(document.documentElement.lang === 'ar' ? 'en' : 'ar'); });
+  setLang((new URLSearchParams(location.search).get('lang') || localStorage.getItem('clock_lang') || 'ar') === 'en' ? 'en' : 'ar');
+</script>
+</body>
+</html>

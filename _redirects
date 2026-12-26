@@ -1,0 +1,7 @@
+# Clean URLs (rewrite = URL stays /privacy, which is what Google Play Console needs)
+/privacy        /privacy.html       200
+/terms          /terms.html         200
+/contact        /contact.html       200
+/about          /about.html         200
+/site-privacy   /site-privacy.html  200
+/ar             /?lang=ar           302
