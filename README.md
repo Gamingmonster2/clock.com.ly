@@ -31,10 +31,13 @@
 
 ## النشر على Cloudflare Pages
 
-النشر التجريبي: `https://clock-com-ly.pages.dev` (موقع ثابت، بدون build).
+رابط المعاينة التجريبي المباشر: **https://clock-com-ly.safealigoog.workers.dev**  
+(أُطلق عبر أحدث إصدار من Cloudflare Pages المدمج في Workers، موقع ثابت بلا build؛ التحديث لاحقاً بـ `npx wrangler deploy`).
+
+الصفحات الجاهزة على المعاينة: `/`، `/privacy`، `/site-privacy`، `/terms`، `/contact`، `/about`، `/ar`، `/sw.js`، `/assets/manifest.webmanifest`، `/assets/icon.png`.
 
 **عند الموافقة على الربط بالنطاق الأصلي:**
-1. في Cloudflare Pages ← المشروع `clock-com-ly` ← **Custom domains** ← أضف `clock.com.ly` و `www.clock.com.ly`.
+1. في لوحة Cloudflare ← المشروع `clock-com-ly` ← **Custom domains** ← أضف `clock.com.ly` و `www.clock.com.ly` (أو `npx wrangler domains add clock.com.ly www.clock.com.ly`).
 2. احذف ربط Blogger / سجلات DNS القديمة لـ `clock.com.ly` و `www.clock.com.ly` حتى لا يتعارض التوجيه.
 3. تأكد أن `https://www.clock.com.ly/privacy` و`https://www.clock.com.ly/` يفتحان قبل إكمال إعداد التطبيق في Play Console.
 
